@@ -11,9 +11,10 @@ http://docs.geoserver.org/latest/en/user/services/wms/time.html
 ### Feed the layer with temporal images
 You have to put all your tif or png files in the directory.
 They must be named with a pattern mylayer_{time}.tif
-The time pattern could be ISO Time, like `mylayer_20161105T181500Z.tif`
+The time pattern should be ISO Time, like `mylayer_20161105T181500Z.tif`
 
-You must have 2 other files for each image to build the mosaic.
+If you are using png, you must have 2 other files for each image to build the mosaic.
+Them behavior as GeoTiff datastore actually.
 - mylayer_20161105T181500Z.pgw
 - mylayer_20161105T181500Z.proj
 
@@ -53,10 +54,13 @@ Set a name and set the path to your image folder, that also contains the propert
 
 ####Publish layer
 If your files are correct, you are able to publish the layer.
-Change its name, and active TIME dimension, with "list of values".
+Activate TIME dimension, with "list of values".
 
 > Geoserver will create a mosaic with all your images, the TIME paramater will be determined from the time in your file name uppon the regex.
 
+**Warning!** The mosaic creation will create `mosaic.*` file  (`.shp, .properties` ..) in the image folder.
+The `mosaic.properties` file also refers to `mosaic` layer name.
+If you change your layer name, that will break the mosaic behavior.
 ## Rest commands
 ###See granules
 http://gm-risk.pigeo.fr/geoserver-prod/rest/workspaces/test_time/coveragestores/eumetsat/coverages/eumetsat_time/index/granules.xml
