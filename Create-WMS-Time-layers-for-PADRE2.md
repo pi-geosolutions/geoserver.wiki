@@ -8,6 +8,8 @@ http://docs.geoserver.org/latest/en/user/services/wms/time.html
     mkdir my_wmst
     sudo chgrp tomcat7 my_wmst/
 
+**Important!** The folder must have right access to tomcat7.
+
 ### Feed the layer with temporal images
 You have to put all your tif or png files in the directory.
 They must be named with a pattern mylayer_{time}.tif
