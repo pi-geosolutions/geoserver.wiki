@@ -1,5 +1,6 @@
 ## Resources
 http://docs.geoserver.org/latest/en/user/tutorials/imagemosaic_timeseries/imagemosaic_timeseries.html
+
 http://docs.geoserver.org/latest/en/user/services/wms/time.html
 
 ## HowTo
